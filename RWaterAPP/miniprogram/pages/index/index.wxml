@@ -1,0 +1,40 @@
+<view class="container">
+
+<!-- 状态显示 -->
+<view class="status-box">
+  <text>连接状态：</text>
+  <text class="{{connected ? 'ok' : 'err'}}">
+    {{connected ? '已连接' : '未连接'}}
+  </text>
+</view>
+
+<!-- 控制按钮 -->
+<view class="btn-box">
+  <button type="primary"
+          bindtap="onStart"
+          disabled="{{!connected}}">
+    开始
+  </button>
+
+  <button type="warn"
+          bindtap="onStop"
+          disabled="{{!connected}}">
+    停止
+  </button>
+</view>
+
+<!-- 设备列表 -->
+<view class="device-list">
+  <view class="title">扫描到的蓝牙设备</view>
+
+  <block wx:for="{{devices}}" wx:key="deviceId">
+    <view class="device-item"
+          bindtap="onConnect"
+          data-id="{{item.deviceId}}">
+      <text>{{item.name}}</text>
+      <text class="rssi">RSSI {{item.RSSI}}</text>
+    </view>
+  </block>
+</view>
+
+</view>

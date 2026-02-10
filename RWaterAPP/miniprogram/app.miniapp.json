@@ -1,0 +1,9 @@
+{
+	"adapteByMiniprogram": {
+		"userName": "gh_59418c99bc9e"
+	},
+	"identityServiceConfig": {
+		"authorizeMiniprogramType": 1,
+		"adaptWxLogin": true
+	}
+}
